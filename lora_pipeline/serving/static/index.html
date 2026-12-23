@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clause Classifier A/B</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --border: #e2e1dc;
+    --accent: #2f5bd3; --good: #1f7a4d; --good-bg: #e6f4ec; --bad: #b3362b; --bad-bg: #fbeae8;
+    --chip: #efeee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --panel: #1f1f1d; --text: #ecebe6; --muted: #a3a29b; --border: #34332f;
+      --accent: #7d9bff; --good: #6fd19c; --good-bg: #1d3328; --bad: #ff8f84; --bad-bg: #3a2220;
+      --chip: #2a2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }  /* .grid's display:grid would otherwise override `hidden` */
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .score .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .score .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .score .d { color: var(--muted); font-size: 13px; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; padding: 10px; border-radius: 8px;
+             border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+  select, button { font: inherit; border-radius: 8px; border: 1px solid var(--border); padding: 8px 10px;
+                   background: var(--bg); color: var(--text); max-width: 100%; }
+  button.primary { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 12px 0; }
+  .row > div { flex: 1 1 220px; min-width: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+  .label { font-size: 22px; font-weight: 650; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  .chip.good { background: var(--good-bg); color: var(--good); }
+  .chip.bad { background: var(--bad-bg); color: var(--bad); }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border);
+        border-radius: 8px; padding: 8px; margin: 0; font-size: 13px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Contract clause classifier: base vs LoRA fine-tune</h1>
+  <p class="sub">Both models get the identical prompt. The left card is Llama&nbsp;3.1&nbsp;8B as released; the right card is the same model with the LoRA adapter attached.</p>
+
+  <section class="scores" id="scores" aria-live="polite"></section>
+
+  <section class="panel">
+    <div class="row">
+      <div>
+        <label for="examples">Load an example</label>
+        <select id="examples"><option value="">Pick a clause</option></select>
+      </div>
+      <div>
+        <label for="gold">Correct category (optional, marks answers right or wrong)</label>
+        <select id="gold"><option value="">Unknown</option></select>
+      </div>
+    </div>
+    <label for="clause">Contract clause</label>
+    <textarea id="clause" placeholder="Paste a contract clause..."></textarea>
+    <div class="row">
+      <div><button class="primary" id="go">Compare</button> <span class="muted" id="status"></span></div>
+    </div>
+  </section>
+
+  <section class="grid" id="results" hidden>
+    <div class="panel card" id="base"></div>
+    <div class="panel card" id="finetuned"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (x == null ? "n/a" : (100 * x).toFixed(1) + "%");
+let examples = [];
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+
+async function loadScores() {
+  try {
+    const r = await fetch("/v1/eval-scores");
+    if (!r.ok) throw new Error();
+    const s = await r.json();
+    const sys = s.systems || {};
+    const tiles = [];
+    for (const [name, title] of [["base_zero_shot", "Base, zero-shot"], ["base_knn_5shot", "Base + 5 retrieved examples"], ["finetuned", "Fine-tuned (LoRA)"]]) {
+      const t = sys[name] && sys[name].test;
+      if (!t) continue;
+      const ci = t.accuracy_ci95 ? ` (95% CI ${pct(t.accuracy_ci95[0])}–${pct(t.accuracy_ci95[1])})` : "";
+      tiles.push(`<div class="panel score"><div class="k">${title}</div><div class="v">${pct(t.accuracy)}</div>` +
+                 `<div class="d">test accuracy${ci}<br>macro-F1 ${t.macro_f1?.toFixed(3)} · n=${t.n}</div></div>`);
+    }
+    $("scores").innerHTML = tiles.join("") || "";
+  } catch { $("scores").innerHTML = `<div class="panel muted">No offline evaluation yet. Run <code>lora-pipeline eval</code>.</div>`; }
+}
+
+async function loadTaxonomy() {
+  const cats = await (await fetch("/v1/taxonomy")).json();
+  $("gold").innerHTML = `<option value="">Unknown</option>` + cats.map(c => `<option>${esc(c.name)}</option>`).join("");
+}
+
+async function loadExamples() {
+  try { examples = await (await fetch("/v1/examples?limit=24")).json(); } catch { examples = []; }
+  $("examples").innerHTML = `<option value="">Pick a clause</option>` +
+    examples.map((e, i) => `<option value="${i}">${esc(e.source)}: ${esc(e.clause.slice(0, 60))}…</option>`).join("");
+}
+
+function card(a) {
+  const chips = [];
+  chips.push(`<span class="chip">${esc(a.family)}</span>`);
+  if (a.correct === true) chips.push(`<span class="chip good">correct</span>`);
+  if (a.correct === false) chips.push(`<span class="chip bad">wrong</span>`);
+  if (!a.strict && a.valid) chips.push(`<span class="chip">answer had extra text</span>`);
+  if (!a.valid) chips.push(`<span class="chip bad">no valid category</span>`);
+  chips.push(`<span class="chip">${a.latency_s.toFixed(2)} s</span>`);
+  if (a.prompt_tokens) chips.push(`<span class="chip">${a.prompt_tokens} prompt tokens</span>`);
+  return `<h2>${a.variant === "base" ? "Base model" : "Fine-tuned"} · ${esc(a.model)}</h2>
+    <p class="label">${esc(a.label)}</p><div class="chips">${chips.join("")}</div>
+    <div class="muted">Raw output</div><pre>${esc(a.raw_output || "(empty)")}</pre>
+    ${a.error ? `<p class="err">${esc(a.error)}</p>` : ""}`;
+}
+
+$("examples").addEventListener("change", (e) => {
+  const ex = examples[e.target.value];
+  if (!ex) return;
+  $("clause").value = ex.clause;
+  $("gold").value = ex.gold_label || "";
+});
+
+$("go").addEventListener("click", async () => {
+  const clause = $("clause").value.trim();
+  if (!clause) { $("status").textContent = "Paste a clause first."; return; }
+  $("go").disabled = true; $("status").textContent = "Asking both models…";
+  try {
+    const r = await fetch("/v1/compare", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ clause, gold_label: $("gold").value || null }) });
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const res = await r.json();
+    $("base").innerHTML = card(res.base);
+    $("finetuned").innerHTML = card(res.finetuned);
+    $("results").hidden = false;
+    $("status").textContent = res.agree ? "The models agree." : "The models disagree.";
+  } catch (err) { $("status").textContent = "Request failed: " + err.message; }
+  finally { $("go").disabled = false; }
+});
+
+loadScores(); loadTaxonomy(); loadExamples();
+</script>
+</body>
+</html>

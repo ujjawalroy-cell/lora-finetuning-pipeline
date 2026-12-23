@@ -1,0 +1,12 @@
+# Phase 1 - dataset build.  Run:  lora-pipeline data --config configs/data.yaml
+taxonomy_path: configs/taxonomy.yaml
+raw_dir: data/raw
+out_dir: data/processed
+source_splits: [train]        # sample from LEDGAR's train split only
+examples_per_label: 45        # 40 categories x 45 = 1,800 examples (inside the 500-2,000 target)
+candidate_pool_per_label: 600
+min_words: 15
+max_words: 200
+dedupe_threshold: 0.85        # TF-IDF cosine; see lora_pipeline/data/dedupe.py
+split_ratios: [0.8, 0.1, 0.1]
+seed: 42

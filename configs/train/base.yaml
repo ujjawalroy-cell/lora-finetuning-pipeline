@@ -1,0 +1,55 @@
+# Phase 2 - baseline QLoRA run.  Run:  lora-pipeline train --config configs/train/base.yaml
+# Every value here is explained in docs/02-training.md.
+run_name: r16-lr2e-4-ep3
+seed: 42
+output_root: outputs/runs
+taxonomy_path: configs/taxonomy.yaml
+train_file: data/processed/train.jsonl
+val_file: data/processed/val.jsonl
+
+model:
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit   # Llama 3.1 8B Instruct, NF4
+  load_in_4bit: true            # QLoRA
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  compute_dtype: bfloat16
+  attn_implementation: sdpa
+  gradient_checkpointing: true  # trade ~30% speed for a large activation-memory saving
+
+lora:
+  r: 16                         # rank of the low-rank update
+  alpha: 32                     # scale = alpha / r = 2
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]   # attention query + value projections (the LoRA paper's baseline)
+  bias: none
+
+training:
+  num_train_epochs: 3
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4   # effective batch size 16
+  per_device_eval_batch_size: 4
+  weight_decay: 0.0
+  max_grad_norm: 0.3
+  gpu_memory_fraction: 0.9       # never let PyTorch spill past VRAM into (slow) system RAM
+  optim: paged_adamw_8bit
+  max_length: 1024
+  eval_steps: 30                 # 3 evaluations per epoch (90 optimizer steps per epoch)
+  save_steps: 30
+  logging_steps: 5
+  save_total_limit: 2
+  early_stopping_patience: 3
+  early_stopping_threshold: 0.0
+
+tracking:
+  backend: mlflow                # mlflow | wandb | none
+  experiment: ledgar-clause-lora
+  mlflow_tracking_uri: sqlite:///mlruns/mlflow.db
+  mlflow_artifact_location: mlruns/artifacts
+
+post_train_eval:
+  enabled: true
+  batch_size: 16
+  max_new_tokens: 24

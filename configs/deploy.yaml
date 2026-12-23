@@ -1,0 +1,43 @@
+# Phase 4 - packaging, serving and benchmarking.
+#   lora-pipeline export --config configs/deploy.yaml   (adapter + Modelfile + `ollama create`)
+#   lora-pipeline serve  --config configs/deploy.yaml   (A/B API + demo page on :8000)
+#   lora-pipeline bench  --config configs/deploy.yaml   (latency / throughput / concurrency)
+export:
+  adapter: best
+  best_run_file: outputs/best_run.json
+  export_dir: artifacts/ledgar-clause-lora
+  ollama_base: llama3.1:8b          # Meta Llama 3.1 8B Instruct, the same weights we trained on
+  ollama_model: ledgar-clause           # base + adapter
+  ollama_base_alias: ledgar-base        # base only, same template + system prompt: the A/B control
+  match_training_template: true         # serve with the exact chat format used in training (see docs/04)
+  taxonomy_path: configs/taxonomy.yaml
+
+hf_serve:                                  # `lora-pipeline hf-serve`: base + adapter from one copy of the weights
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  adapter: best
+  base_name: ledgar-base
+  finetuned_name: ledgar-clause
+  port: 8001
+
+serve:
+  backend_url: http://localhost:8001/v1    # hf-serve (or vLLM; Ollama only after merging, see docs/04)
+  api_key: ollama
+  base_model: ledgar-base                  # vLLM: the --served-model-name of the base
+  finetuned_model: ledgar-clause           # vLLM: the --lora-modules name
+  taxonomy_path: configs/taxonomy.yaml
+  eval_summary: reports/eval/summary.json
+  max_tokens: 24
+  timeout_s: 120
+
+bench:
+  backend_url: http://localhost:8001/v1
+  api_key: ollama
+  models: [ledgar-base, ledgar-clause]
+  concurrency_levels: [1, 4]
+  requests_per_level: 12
+  workloads: [classify, generate]
+  generate_max_tokens: 200
+  p95_slo_s: 10.0
+  sample_file: data/processed/test.jsonl
+  taxonomy_path: configs/taxonomy.yaml
+  output_dir: reports/serving

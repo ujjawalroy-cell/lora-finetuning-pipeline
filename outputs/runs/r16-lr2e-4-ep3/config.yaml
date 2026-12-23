@@ -1,0 +1,56 @@
+run_name: r16-lr2e-4-ep3
+seed: 42
+output_root: outputs\runs
+taxonomy_path: configs\taxonomy.yaml
+train_file: data\processed\train.jsonl
+val_file: data\processed\val.jsonl
+model:
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  compute_dtype: bfloat16
+  attn_implementation: sdpa
+  gradient_checkpointing: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - v_proj
+  bias: none
+training:
+  num_train_epochs: 3.0
+  learning_rate: 0.0002
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  per_device_eval_batch_size: 4
+  weight_decay: 0.0
+  max_grad_norm: 0.3
+  optim: paged_adamw_8bit
+  max_length: 1024
+  eval_steps: 30
+  save_steps: 30
+  logging_steps: 5
+  save_total_limit: 2
+  early_stopping_patience: 3
+  early_stopping_threshold: 0.0
+  gpu_memory_fraction: 0.9
+  max_steps: -1
+  max_train_samples: null
+  max_eval_samples: null
+tracking:
+  backend: mlflow
+  experiment: ledgar-clause-lora
+  mlflow_tracking_uri: sqlite:///mlruns/mlflow.db
+  mlflow_artifact_location: mlruns/artifacts
+  wandb_project: ledgar-clause-lora
+  wandb_entity: null
+post_train_eval:
+  enabled: true
+  batch_size: 16
+  max_new_tokens: 24
+  max_samples: null

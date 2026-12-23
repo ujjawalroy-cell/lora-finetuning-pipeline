@@ -1,0 +1,182 @@
+"""Phase 4: package the LoRA adapter for deployment.
+
+Run it with:  lora-pipeline export --config configs/deploy.yaml
+
+We ship the *adapter*, not a merged model. The adapter is two files:
+    adapter_config.json        rank, alpha, target modules, base model name
+    adapter_model.safetensors  the trained A and B matrices (~27 MB for r=16 on q/v)
+while the base model is ~5 GB (4-bit) to 16 GB (bf16). Keeping them separate means
+one copy of the base can serve many task-specific adapters. vLLM does this natively
+(`--enable-lora --lora-modules name=path`, swapping adapters per request without
+reloading the base), and Ollama attaches an adapter with the `ADAPTER` line of a
+Modelfile.
+
+What this command writes to artifacts/<name>/:
+    adapter/          the two adapter files, copied from the winning sweep run
+    Modelfile         FROM llama3.1:8b + ADAPTER ./adapter + the task's system prompt
+    README.md         a model card: what it does, how it was trained, how well it scores
+    manifest.json     file sizes and SHA-256 checksums, source run, metrics
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from rich.console import Console
+
+from lora_pipeline.config import ExportConfig
+from lora_pipeline.evaluation.evaluate import resolve_adapter
+from lora_pipeline.task import Taxonomy, build_system_prompt
+from lora_pipeline.utils import now_iso, read_json, sha256_file, write_json
+
+console = Console()
+ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
+
+# Training-serving skew, caught while deploying: Hugging Face's Llama 3.1 chat template
+# (used in training and offline evaluation) opens every system message with a
+# "Cutting Knowledge Date / Today Date" preamble; Ollama's built-in llama3.1 template
+# leaves it out unless tools are present. This Go template reproduces the training
+# format for system / user / assistant turns, so the deployed model sees exactly what it
+# was trained on. Ollama adds <|begin_of_text|> itself, so the template starts after it.
+TRAINING_TEMPLATE = """<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+{{ if .System }}{{ .System }}{{ end }}<|eot_id|>
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- if $last }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Content }}{{ if not $last }}<|eot_id|>{{ end }}
+{{- end }}
+{{- end }}"""
+
+
+def _metric_lines(eval_summary: dict[str, Any] | None) -> list[str]:
+    if not eval_summary:
+        return ["(run `lora-pipeline eval` to fill this in)"]
+    lines = ["| system | dataset | accuracy | macro-F1 |", "|---|---|---:|---:|"]
+    for system, per_ds in eval_summary.get("systems", {}).items():
+        for ds, m in per_ds.items():
+            lines.append(f"| {system} | {ds} | {m['accuracy']:.3f} | {m['macro_f1']:.3f} |")
+    return lines
+
+
+def export_adapter(cfg: ExportConfig) -> dict[str, Any]:
+    src = resolve_adapter(cfg.adapter, cfg.best_run_file)
+    if src is None or not (src / "adapter_model.safetensors").exists():
+        raise FileNotFoundError(f"no adapter found at {src}")
+    run_dir = src.parent
+    out = cfg.export_dir
+    adapter_out = out / "adapter"
+    if adapter_out.exists():
+        shutil.rmtree(adapter_out)
+    adapter_out.mkdir(parents=True)
+    for name in ADAPTER_FILES:
+        shutil.copy2(src / name, adapter_out / name)
+
+    adapter_cfg = read_json(adapter_out / "adapter_config.json")
+    run_metrics = read_json(run_dir / "metrics.json") if (run_dir / "metrics.json").exists() else {}
+    eval_path = Path("reports/eval/summary.json")
+    eval_summary = read_json(eval_path) if eval_path.exists() else None
+    taxonomy = Taxonomy.load(cfg.taxonomy_path)
+    system_prompt = build_system_prompt(taxonomy)
+
+    # Ollama: FROM must be the same weights the adapter was trained on. llama3.1:8b is
+    # Meta's Llama 3.1 8B Instruct (Q4_K_M); we trained on the same weights in NF4. The
+    # two 4-bit formats differ slightly, which is why `lora-pipeline eval --set
+    # backend=openai` exists: it re-measures accuracy on the deployed model.
+    #
+    # Two Modelfiles, identical except for the ADAPTER line, so the live A/B comparison
+    # differs only in the adapter (the same rule as the offline evaluation):
+    #   Modelfile       -> <ollama_model>       base + adapter
+    #   Modelfile.base  -> <ollama_base_alias>  base only
+    template = TRAINING_TEMPLATE if cfg.match_training_template else None
+    for name, with_adapter in (("Modelfile", True), ("Modelfile.base", False)):
+        target = cfg.ollama_model if with_adapter else cfg.ollama_base_alias
+        lines = [f"# Generated by `lora-pipeline export`. Build with:  ollama create {target} -f {name}",
+                 f"FROM {cfg.ollama_base}"]
+        if with_adapter:
+            lines.append("ADAPTER ./adapter")
+        if template:
+            lines.append(f'TEMPLATE """{template}"""')
+        lines += ["PARAMETER temperature 0", "PARAMETER num_ctx 4096", f'SYSTEM """{system_prompt}"""']
+        (out / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    files = [
+        {"path": f"adapter/{n}", "bytes": (adapter_out / n).stat().st_size, "sha256": sha256_file(adapter_out / n)}
+        for n in ADAPTER_FILES
+    ]
+    manifest = {
+        "name": cfg.ollama_model,
+        "exported_at": now_iso(),
+        "source_run": run_dir.as_posix(),
+        "base_model_hf": adapter_cfg.get("base_model_name_or_path"),
+        "ollama_base": cfg.ollama_base,
+        "lora": {k: adapter_cfg.get(k) for k in ("r", "lora_alpha", "lora_dropout", "target_modules", "bias")},
+        "files": files,
+        "adapter_size_mb": round(sum(f["bytes"] for f in files) / 1024**2, 2),
+        "run_metrics": {k: run_metrics.get(k) for k in ("val_accuracy", "val_macro_f1", "eval_loss", "best_step")},
+    }
+    write_json(out / "manifest.json", manifest)
+
+    card = [
+        f"# {cfg.ollama_model}: LoRA adapter for contract-clause classification", "",
+        f"A LoRA adapter for **{manifest['base_model_hf']}** (Llama 3.1 8B Instruct) that classifies a",
+        f"contract clause into one of {len(taxonomy.labels)} categories (see `configs/taxonomy.yaml`).",
+        "Trained with QLoRA on clauses from LEDGAR (SEC EDGAR contracts, CC BY 4.0).", "",
+        "## Adapter", "",
+        f"- rank {manifest['lora']['r']}, alpha {manifest['lora']['lora_alpha']}, "
+        f"dropout {manifest['lora']['lora_dropout']}, target modules {manifest['lora']['target_modules']}",
+        f"- size: {manifest['adapter_size_mb']} MB (the base model is not included)",
+        f"- source run: `{manifest['source_run']}`", "",
+        "## Evaluation", "", *_metric_lines(eval_summary), "",
+        "## Use it", "",
+        "Ollama:", "```bash", f"ollama create {cfg.ollama_model} -f Modelfile",
+        f'ollama run {cfg.ollama_model} "Clause:\\nThis Agreement shall be governed by the laws of Delaware."', "```", "",
+        "vLLM (Linux + CUDA):", "```bash",
+        f"vllm serve {manifest['base_model_hf']} --enable-lora --lora-modules {cfg.ollama_model}=./adapter", "```", "",
+        "PEFT:", "```python",
+        "from peft import PeftModel", "from transformers import AutoModelForCausalLM",
+        f'base = AutoModelForCausalLM.from_pretrained("{manifest["base_model_hf"]}", device_map="auto")',
+        'model = PeftModel.from_pretrained(base, "./adapter")', "```", "",
+        "The prompt must be the training prompt: the system message in `Modelfile` and a user",
+        "message of the form `Clause:\\n<text>`. The model answers with a category name only.", "",
+        "## Limitations", "",
+        "- Trained on US public-company contracts (SEC filings); other jurisdictions and contract types are out of distribution.",
+        "- Gold labels come from drafters' section headings, so some categories overlap by nature.",
+        "- Not legal advice; a reviewer should confirm any classification that drives a decision.",
+    ]
+    (out / "README.md").write_text("\n".join(card) + "\n", encoding="utf-8")
+    console.print(f"[green]exported[/] {out} ({manifest['adapter_size_mb']} MB adapter)")
+    return manifest
+
+
+def create_ollama_model(cfg: ExportConfig) -> None:
+    if shutil.which("ollama") is None:
+        raise RuntimeError("the `ollama` CLI is not on PATH; install Ollama or skip with --no-create-ollama")
+    for name, modelfile in ((cfg.ollama_model, "Modelfile"), (cfg.ollama_base_alias, "Modelfile.base")):
+        console.print(f"ollama create {name} -f {modelfile}")
+        res = subprocess.run(["ollama", "create", name, "-f", modelfile], cwd=cfg.export_dir,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if res.returncode == 0:
+            continue
+        if "LoRA adapters are no longer supported" in (res.stdout + res.stderr):
+            # Recent Ollama releases (0.40 here) dropped the Modelfile ADAPTER directive.
+            console.print(
+                f"[yellow]Ollama rejected the ADAPTER line for {name}: this Ollama version no longer "
+                "supports LoRA adapters. Serve the adapter with `lora-pipeline hf-serve` (or vLLM), or "
+                "merge it into full-precision weights first (docs/04-serving.md).[/]"
+            )
+            continue
+        raise RuntimeError(f"ollama create {name} failed:\n{res.stdout}\n{res.stderr}")

@@ -1,0 +1,354 @@
+{
+  "test": {
+    "n": 180,
+    "accuracy_a": 0.7778,
+    "accuracy_b": 0.9056,
+    "both_correct": 136,
+    "b_fixed_a": 27,
+    "b_broke_a": 4,
+    "both_wrong": 13,
+    "mcnemar_p": 3.4e-05,
+    "accuracy_diff": {
+      "diff": 0.1278,
+      "ci_low": 0.0722,
+      "ci_high": 0.1833
+    },
+    "helped": [
+      {
+        "id": "ledgar-train-41035",
+        "gold": "Taxes",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "Taxes",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "Taxes",
+        "text": "The Guarantor has filed all tax returns required to be filed and has paid all taxes shown thereon to be due, including interest and penalties, which are not being contested in good faith and by appropriate proceedings and has no information or knowledge of any objections to or claims for additional taxes in respect of federal income or excess profits tax returns for prior years."
+      },
+      {
+        "id": "ledgar-train-17663",
+        "gold": "Capitalization",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Capitalization",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Capitalization",
+        "text": "As of the Closing Date but prior to the issuance of any Units pursuant to this Agreement, the authorized and issued and outstanding capital stock of the Company consists solely of (i) 200,000,000 shares of Common Stock, par value $0.001 per such share, of which 81,999,325 shares of Common Stock are issued and outstanding, and (ii) 5,000,000 shares of Preferred Stock, par value $0.001 per such shar"
+      },
+      {
+        "id": "ledgar-train-3191",
+        "gold": "Vacations",
+        "a_pred": "Benefits",
+        "b_pred": "Vacations",
+        "a_raw": "Benefits",
+        "b_raw": "Vacations",
+        "text": "The Officer may take such weeks of vacation time as authorized by the Bank's personnel policies and at such periods during each year as the Chief Executive Officer of the Corporation and the Officer shall determine from time to time. The Officer shall be entitled to full compensation during such vacation periods."
+      },
+      {
+        "id": "ledgar-train-12203",
+        "gold": "Vacations",
+        "a_pred": "Benefits",
+        "b_pred": "Vacations",
+        "a_raw": "Benefits",
+        "b_raw": "Vacations",
+        "text": "The Executive shall not be eligible to earn, and shall not earn, paid vacation or any other paid time off. Rather, the Company expects the CEO to determine for himself, consistent with his responsibilities, how much time can reasonably be spent away from the office for purposes such as personal vacation, relaxation, or personal or family needs. Executive, at his discretion, shall be entitled to ta"
+      },
+      {
+        "id": "ledgar-train-58762",
+        "gold": "Benefits",
+        "a_pred": "Termination",
+        "b_pred": "Benefits",
+        "a_raw": "Termination",
+        "b_raw": "Benefits",
+        "text": "Executive's medical and dental insurance benefits shall cease on July 31, 20 1 6, subject to Executive's right to continue his health insurance under COBRA. Executive's participation in all benefits and incidents of emp l oyment, including, but not limited to, vesting in stock options or other equity awards, except as noted herein, and the accrual of bonuses, vacation, and paid time off, ceased as"
+      },
+      {
+        "id": "ledgar-train-2809",
+        "gold": "Termination",
+        "a_pred": "INVALID",
+        "b_pred": "Termination",
+        "a_raw": "Recapture",
+        "b_raw": "Termination",
+        "text": "The PRSUs are intended to align your long-term interests with the long-term interests of the Company. If you engage in certain activities discussed below, either during employment with the Company or after such employment terminates for any reason, the Company may terminate any outstanding, unexpired or unpaid PRSUs (\"Termination\"), rescind any payment or delivery pursuant to the PRSUs (\"Rescissio"
+      },
+      {
+        "id": "ledgar-train-7320",
+        "gold": "Withholding",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "All Awards and payments under this Agreement are subject to withholding of all applicable taxes. Such withholding obligations shall be satisfied through amounts that the Participant is otherwise to receive upon settlement. In no event will the Participant be permitted to elect to withhold amounts in excess of the minimum tax withholding requirements."
+      },
+      {
+        "id": "ledgar-train-40483",
+        "gold": "Withholding",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "The Employer shall have the right to deduct from all amounts paid to a Participant in cash (whether under this Plan or otherwise) any amount required by law to be withheld in respect of Awards under this Plan as may be necessary in the opinion of the Employer to satisfy any applicable tax withholding requirements under the laws of any country, state, province, city or other jurisdiction, including"
+      },
+      {
+        "id": "ledgar-train-28201",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "The execution and delivery of this Agreement by Borrower and the performance of the transactions contemplated by this Agreement have been duly authorized by Borrower by all necessary action on the part of Borrower. Borrower has delivered to Lender, in form and substance satisfactory to Lender, resolutions or unanimous written consent of the board of directors or members, as applicable, of Borrower"
+      },
+      {
+        "id": "ledgar-train-41353",
+        "gold": "Authority",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authority",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authority",
+        "text": "Purchaser has all necessary power and authority to enter into this Agreement and the Assignment and Assumption Agreement and to perform all of the obligations to be performed by it under this Agreement and the Assignment and Assumption Agreement. This Agreement and the Assignment and Assumption Agreement, and the consummation by Purchaser of the transactions contemplated hereby and thereby have be"
+      },
+      {
+        "id": "ledgar-train-40198",
+        "gold": "Enforceability",
+        "a_pred": "Entire Agreement",
+        "b_pred": "Enforceability",
+        "a_raw": "Entire Agreement",
+        "b_raw": "Enforceability",
+        "text": "Actavis admits, solely with respect to the Actavis ANDA, the Actavis Product and the Pending Litigation, that the Litigated Patents, and all the claims contained therein, are valid and enforceable."
+      },
+      {
+        "id": "ledgar-train-27654",
+        "gold": "Costs & Expenses",
+        "a_pred": "Indemnification",
+        "b_pred": "Costs & Expenses",
+        "a_raw": "Indemnification",
+        "b_raw": "Costs & Expenses",
+        "text": "The Borrower agrees to pay or reimburse the Lenders for all reasonable fees and out-of-pocket disbursements incurred by the Lenders in connection with the preparation, execution, delivery, administration and enforcement of this Amendment, including without limitation the reasonable fees and disbursements of counsel for the Lenders, to the same extent that the Borrower would be required to do so pu"
+      },
+      {
+        "id": "ledgar-train-32503",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "The Company has all requisite corporate power and, except for the filing of the Certificate of Designation with the Secretary of State of the State of Delaware, has taken all requisite action on the part of the Company, its officers, directors and stockholders necessary for (a) the authorization, execution and delivery of the Related Agreements, (b) the authorization of the performance of all obli"
+      },
+      {
+        "id": "ledgar-train-56810",
+        "gold": "Withholding",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "The Company shall deduct from any settlement of a Participant's PRSUs and cash dividends paid in respect of any deferred PRSUs any Federal, state, or local withholding or other tax or charge which the Company is then required to deduct under applicable law. In furtherance of this requirement, the Company shall withhold from the shares of Common Stock issuable or deliverable in settlement of a Part"
+      },
+      {
+        "id": "ledgar-train-56696",
+        "gold": "Withholding",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "Any payments provided for hereunder shall be paid net of any applicable withholding required under Federal, state or local law and any additional withholding to which the Executive has agreed in writing."
+      },
+      {
+        "id": "ledgar-train-49081",
+        "gold": "Capitalization",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Capitalization",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Capitalization",
+        "text": "As of the date hereof, the authorized common stock of the Company consists of 19,995,000,000 authorized shares of Common Stock, $0.0001 par value per share, of which 11,411,218,709 (Pre-Reverse stock split) shares are issued and outstanding; and 1,558,059 shares are reserved for issuance upon conversion of the Note. All of such outstanding shares of capital stock are, or upon issuance will be, dul"
+      },
+      {
+        "id": "ledgar-train-17729",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "The execution, delivery, and performance by the Grantee of this Agreement and the consummation by the Grantee of the transactions contemplated hereby will not, with or without the giving of notice or lapse of time, or both (i) violate any provision of law, statute, rule or regulation to which the Grantee is subject, (ii) violate any order, judgment or decree applicable to the Grantee, or (iii) con"
+      },
+      {
+        "id": "ledgar-train-15618",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "The execution and delivery of this Agreement by the Asset Representations Reviewer, the performance by the Asset Representations Reviewer of the transactions contemplated by this Agreement and the fulfillment by the Asset Representations Reviewer of the terms hereof and thereof applicable to the Asset Representations Reviewer will not (A) conflict with, or be a breach or default under, any indentu"
+      },
+      {
+        "id": "ledgar-train-37178",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "All limited partnership action on the part of such TCV Holder necessary for the authorization, execution, delivery and performance by such TCV Holder of this Agreement, and the consummation of the transactions contemplated hereby, has been taken. This Agreement has been duly and validly executed by such TCV Holder, and, upon delivery hereof by such TCV Holder, will constitute a valid and binding o"
+      },
+      {
+        "id": "ledgar-train-48967",
+        "gold": "Capitalization",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Capitalization",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Capitalization",
+        "text": "As of the date hereof, the authorized common stock of the Company consists of 1,000,000,000 authorized shares of Common Stock, $0.001 par value per share, of which 9,252,889 shares are issued and outstanding; and 7,185,791 shares are reserved for issuance upon conversion of the Note. All of such outstanding shares of capital stock are, or upon issuance will be, duly authorized, validly issued, ful"
+      },
+      {
+        "id": "ledgar-train-58947",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "The execution, delivery and performance of this Agreement and the Ancillary Agreements to which Buyer or Buyer Guarantor is a party and the consummation of the Transactions do not (a) result in a violation of any Law or Order to which Buyer or Buyer Guarantor is subject, (b) conflict with or result in a violation of any provision of the certificate of incorporation, bylaws or other charter or orga"
+      },
+      {
+        "id": "ledgar-train-1069",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "Neither the execution of this Agreement, nor the performance by the Seller of its obligations hereunder will violate or conflict with any agreement by which the Seller is bound, or any applicable Law or Order."
+      },
+      {
+        "id": "ledgar-train-7326",
+        "gold": "Waivers",
+        "a_pred": "Enforceability",
+        "b_pred": "Waivers",
+        "a_raw": "Enforceability",
+        "b_raw": "Waivers",
+        "text": "No failure or delay on the part of the Secured Party in the exercise of any power, right or privilege hereunder or under any other Transaction Document shall impair such power, right or privilege or be construed to be a waiver of any default or acquiescence therein, nor shall any single or partial exercise of any such power, right or privilege preclude other or further exercise thereof or of any o"
+      },
+      {
+        "id": "ledgar-train-38361",
+        "gold": "Publicity",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "Publicity",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "Publicity",
+        "text": "The Company shall file a Current Report on Form 8-K or Quarterly Report on Form 10-Q, including the Transaction Documents as exhibits thereto, with the Commission within the time required by the Exchange Act. From and after the filing of such Current Report on Form 8-K or Quarterly Report on Form 10-Q, the Company represents to the Purchaser that it shall have publicly disclosed all material, non-"
+      },
+      {
+        "id": "ledgar-train-47202",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "Such Seller's execution, delivery and compliance with, and performance of the terms and provisions of, this Agreement, and the sale of such Seller's Asset, will not (i) conflict with or result in any violation of its organizational documents, (ii) conflict with or result in any violation of any provision of any bond, note or other instrument of indebtedness, contract, indenture, mortgage, deed of "
+      },
+      {
+        "id": "ledgar-train-52811",
+        "gold": "Authorizations",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "The authorization for the issuance of the securities comprising the Units and the use of the Memorandum and all corporate proceedings and other legal matters incident thereto and to this Agreement shall be reasonably satisfactory in all respects to counsel to the Placement Agent."
+      },
+      {
+        "id": "ledgar-train-55410",
+        "gold": "Governing Law",
+        "a_pred": "INVALID",
+        "b_pred": "Governing Law",
+        "a_raw": "Governing Law\nJurisdiction & Venue\nWaiver of Jury Trial",
+        "b_raw": "Governing Law",
+        "text": "This Agreement shall be governed by, and construed in accordance with, the laws of the State of Texas, without regard to conflicts of laws principles. With respect to any claim or dispute arising out of or related to this Agreement, the Parties hereby consent to the exclusive jurisdiction, forum and venue of the state and federal courts located in Harris County, Texas, unless another forum or venu"
+      }
+    ],
+    "hurt": [
+      {
+        "id": "ledgar-train-54592",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "(a) Each of the Lender Parties hereby irrevocably appoints JPMCB to act on its behalf as the Administrative Agent hereunder and under the other Loan Documents and authorizes the Administrative Agent to take such actions on its behalf and to exercise such powers as are delegated to the Administrative Agent by the terms hereof or thereof, together with such actions and powers as are reasonably incid"
+      },
+      {
+        "id": "ledgar-train-3602",
+        "gold": "Taxes",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "The consideration and payment set forth in Section 4.03 shall be paid without deduction of any taxes levied against such consideration and payment imposed by any applicable tax authority; provided, however, that each Party is responsible for its own income taxes, corporate taxes and applicable franchise taxes. The Parties further acknowledge and agree that no withholding tax obligation should appl"
+      },
+      {
+        "id": "ledgar-train-7252",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "Each of the Lenders and the Issuing Banks hereby irrevocably appoints the Administrative Agent as its agent and authorizes the Administrative Agent to take such actions on its behalf, including execution of the other Financing Documents, and to exercise such powers as are delegated to the Administrative Agent by the terms of the Financing Documents, together with such actions and powers as are rea"
+      },
+      {
+        "id": "ledgar-train-9475",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "Landlord and Tenant each represent and warrant to the other that this Amendment has been duly authorized, executed and delivered by and on behalf of each party hereto and constitutes the valid and binding agreement of Landlord and Tenant in accordance with the terms hereof. Tenant warrants and represents to Landlord that Tenant is not, and shall not become, a person or entity with whom Landlord is"
+      }
+    ]
+  },
+  "challenge": {
+    "n": 40,
+    "accuracy_a": 0.9,
+    "accuracy_b": 1.0,
+    "both_correct": 36,
+    "b_fixed_a": 4,
+    "b_broke_a": 0,
+    "both_wrong": 0,
+    "mcnemar_p": 0.125,
+    "accuracy_diff": {
+      "diff": 0.1,
+      "ci_low": 0.025,
+      "ci_high": 0.2
+    },
+    "helped": [
+      {
+        "id": "challenge-09",
+        "gold": "Authority",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authority",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authority",
+        "text": "The Seller has all requisite corporate power and authority to execute and deliver this Agreement, to perform its obligations hereunder and to consummate the transactions contemplated hereby."
+      },
+      {
+        "id": "challenge-10",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "The execution, delivery and performance by the Company of this Agreement have been duly authorized by all necessary corporate action on the part of the Company, including the approval of its Board of Directors, and no other corporate proceedings are necessary."
+      },
+      {
+        "id": "challenge-12",
+        "gold": "No Conflicts",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "No Conflicts",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "No Conflicts",
+        "text": "Neither the execution and delivery of this Agreement nor the consummation of the Merger will (a) violate any provision of the certificate of incorporation or bylaws of Parent, (b) result in a breach of or default under any material contract to which Parent is a party, or (c) violate any law, judgment or order applicable to Parent."
+      },
+      {
+        "id": "challenge-14",
+        "gold": "Taxes",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "Taxes",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "Taxes",
+        "text": "Each of the Company and its Subsidiaries has timely filed all income and other material tax returns required to be filed by it, and all taxes shown as due on such returns have been paid in full."
+      }
+    ],
+    "hurt": []
+  }
+}

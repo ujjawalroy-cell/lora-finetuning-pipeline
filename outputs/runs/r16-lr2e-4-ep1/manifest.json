@@ -1,0 +1,74 @@
+{
+  "run_name": "r16-lr2e-4-ep1",
+  "finished_at": "2026-11-09T19:16:45Z",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git_commit": null,
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.2",
+      "peft": "0.21.2",
+      "trl": "1.17.1",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "datasets": "5.1.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "cuda": "12.8",
+    "gpu_total_memory_gb": 15.93
+  },
+  "model_loading": {
+    "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "pre_quantized_checkpoint": true,
+    "quantization": {
+      "quant_method": "bitsandbytes",
+      "_load_in_8bit": false,
+      "_load_in_4bit": true,
+      "llm_int8_threshold": 6.0,
+      "llm_int8_skip_modules": [
+        "lm_head",
+        "multi_modal_projector",
+        "merger",
+        "modality_projection"
+      ],
+      "llm_int8_enable_fp32_cpu_offload": false,
+      "llm_int8_has_fp16_weight": false,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16",
+      "bnb_4bit_quant_storage": "uint8",
+      "load_in_4bit": true,
+      "load_in_8bit": false
+    },
+    "memory_footprint_gb": 5.21
+  },
+  "data": {
+    "train_sha256": "c04dcb6ac1f206522eb2d1a9c7f7a4e44e5e3fc37862bf09e9c72f06f645658f",
+    "val_sha256": "4e248f53ea35d09748e0cf668c540b7510b7c8619ab3a784514509542b34043c",
+    "n_train": 1437,
+    "n_val": 180
+  },
+  "tokens": {
+    "mean": 360.2,
+    "p95": 474,
+    "max": 579,
+    "total": 517642
+  },
+  "best_checkpoint": {
+    "checkpoint": "outputs\\runs\\r16-lr2e-4-ep1\\checkpoints\\checkpoint-60",
+    "step": 60,
+    "eval_loss": 0.10032377392053604,
+    "global_step": 90,
+    "max_steps": 90,
+    "epochs_completed": 1.0,
+    "stopped_early": false,
+    "n_evaluations": 3,
+    "reason": "lowest validation loss (completion tokens only) across 3 evaluations every 30 steps; early stopping patience = 3 evaluations"
+  },
+  "tracking": {
+    "backend": "mlflow",
+    "run": "mlflow run 2271a7e265b24d22ad8263b1f7756d0d"
+  },
+  "adapter_dir": "outputs/runs/r16-lr2e-4-ep1/adapter"
+}

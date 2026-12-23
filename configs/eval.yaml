@@ -1,0 +1,77 @@
+# Phase 3 - evaluation, LLM judge and forgetting checks.
+#   lora-pipeline eval        --config configs/eval.yaml
+#   lora-pipeline judge       --config configs/eval.yaml
+#   lora-pipeline forgetting  --config configs/eval.yaml
+taxonomy_path: configs/taxonomy.yaml
+train_file: data/processed/train.jsonl          # retrieval pool for the few-shot baseline
+datasets:
+  test: data/processed/test.jsonl                 # the sacred 10% split (never tuned on)
+  challenge: data/benchmark/challenge.jsonl       # 40 handcrafted edge cases
+output_dir: reports/eval
+best_run_file: outputs/best_run.json              # written by `lora-pipeline sweep`
+
+# hf     = load the 4-bit base once, toggle the adapter on/off (cleanest comparison)
+# openai = call a running server (Ollama / vLLM) to check the *deployed* model
+backend: hf
+hf:
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  batch_size: 16
+  max_new_tokens: 24
+openai:
+  base_url: http://localhost:11434/v1
+  api_key: ollama
+  concurrency: 4
+  max_tokens: 24
+
+systems:
+  - name: base_zero_shot          # the baseline: same prompt, no adapter
+    adapter: null
+    served_model: ledgar-base
+    prompt: zero_shot
+  - name: base_knn_5shot          # the "just use RAG / few-shot" alternative
+    adapter: null
+    served_model: ledgar-base
+    prompt: knn_few_shot
+    k: 5
+  - name: finetuned               # the sweep winner
+    adapter: best
+    served_model: ledgar-clause
+    prompt: zero_shot
+
+comparisons:
+  - [base_zero_shot, finetuned]
+  - [base_knn_5shot, finetuned]
+
+bootstrap_samples: 2000
+seed: 1234
+
+judge:
+  base_url: http://localhost:11434/v1   # or https://api.openai.com/v1 with model gpt-4o
+  api_key: ollama
+  model: gemma4:26b                       # different family from the Llama model being judged
+  reasoning_effort: none                  # turn off "thinking" (Gemma 4 thinks by default)
+  system_a: base_zero_shot
+  system_b: finetuned
+  datasets: [test, challenge]
+  calibration_file: data/processed/val.jsonl
+  calibration_examples: 20
+  max_examples_per_dataset: null     # judge every pair; identical answers are never sent (44 calls here)
+  concurrency: 2
+  temperature: 0.0
+  seed: 7
+
+forgetting:
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  adapter: best
+  batch_size: 8
+  significant_drop: 0.02
+  groups:
+    - name: knowledge_and_commonsense      # log-likelihood multiple choice (fast)
+      tasks: [arc_easy, hellaswag, winogrande]
+      limit: 200
+      apply_chat_template: false
+    - name: instruction_following          # generation with the chat template (slow)
+      tasks: [ifeval]
+      limit: 60
+      apply_chat_template: true
+      max_gen_toks: 384

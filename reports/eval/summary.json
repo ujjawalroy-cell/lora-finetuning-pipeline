@@ -1,0 +1,1989 @@
+{
+  "created_at": "2026-11-09T21:53:36Z",
+  "backend": "hf",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "systems": {
+    "base_zero_shot": {
+      "test": {
+        "n": 180,
+        "accuracy": 0.7778,
+        "macro_f1": 0.7611,
+        "weighted_f1": 0.7703,
+        "strict_accuracy": 0.7778,
+        "valid_rate": 0.9722,
+        "per_label": {
+          "Governing Law": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Specific Performance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Entire Agreement": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Waivers": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Successors & Binding Effect": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Severability": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Counterparts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Further Assurances": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Termination": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "Indemnification": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 5
+          },
+          "Publicity": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Organization & Existence": {
+            "precision": 0.3077,
+            "recall": 1.0,
+            "f1": 0.4706,
+            "support": 4
+          },
+          "Authority": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "support": 5
+          },
+          "Authorizations": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Enforceability": {
+            "precision": 0.6667,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "No Conflicts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "Consents & Approvals": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Compliance with Laws": {
+            "precision": 0.3636,
+            "recall": 1.0,
+            "f1": 0.5333,
+            "support": 4
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Capitalization": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 4
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Taxes": {
+            "precision": 0.3333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "support": 4
+          },
+          "Withholding": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Benefits": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 5
+          },
+          "Non-Disparagement": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "No Conflicts",
+            "pred": "Compliance with Laws",
+            "count": 5
+          },
+          {
+            "gold": "Withholding",
+            "pred": "Taxes",
+            "count": 4
+          },
+          {
+            "gold": "Capitalization",
+            "pred": "Organization & Existence",
+            "count": 3
+          },
+          {
+            "gold": "Authorizations",
+            "pred": "Organization & Existence",
+            "count": 3
+          },
+          {
+            "gold": "Vacations",
+            "pred": "Benefits",
+            "count": 2
+          },
+          {
+            "gold": "Authority",
+            "pred": "Organization & Existence",
+            "count": 2
+          },
+          {
+            "gold": "Amendments",
+            "pred": "Waivers",
+            "count": 2
+          },
+          {
+            "gold": "Taxes",
+            "pred": "Compliance with Laws",
+            "count": 1
+          },
+          {
+            "gold": "Publicity",
+            "pred": "Non-Disparagement",
+            "count": 1
+          },
+          {
+            "gold": "Benefits",
+            "pred": "Termination",
+            "count": 1
+          }
+        ],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 24,
+            "accuracy": 0.9167
+          },
+          "employment": {
+            "n": 18,
+            "accuracy": 0.8333
+          },
+          "financial": {
+            "n": 17,
+            "accuracy": 0.5294
+          },
+          "general_provisions": {
+            "n": 43,
+            "accuracy": 0.8837
+          },
+          "representations_and_warranties": {
+            "n": 50,
+            "accuracy": 0.66
+          },
+          "risk_allocation": {
+            "n": 19,
+            "accuracy": 0.7895
+          },
+          "term_and_termination": {
+            "n": 9,
+            "accuracy": 0.8889
+          }
+        },
+        "accuracy_ci95": [
+          0.7167,
+          0.8389
+        ],
+        "mean_prompt_tokens": 358.6,
+        "seconds": 33.1
+      },
+      "challenge": {
+        "n": 40,
+        "accuracy": 0.9,
+        "macro_f1": 0.75,
+        "weighted_f1": 0.9,
+        "strict_accuracy": 0.9,
+        "valid_rate": 1.0,
+        "per_label": {
+          "Governing Law": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Entire Agreement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Successors & Binding Effect": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Severability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Counterparts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Further Assurances": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Termination": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Indemnification": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Authority": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Authorizations": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Enforceability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "No Conflicts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Consents & Approvals": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Taxes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Withholding": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Benefits": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Non-Disparagement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "Authority",
+            "pred": "Organization & Existence",
+            "count": 1
+          },
+          {
+            "gold": "Authorizations",
+            "pred": "Organization & Existence",
+            "count": 1
+          },
+          {
+            "gold": "No Conflicts",
+            "pred": "Compliance with Laws",
+            "count": 1
+          },
+          {
+            "gold": "Taxes",
+            "pred": "Compliance with Laws",
+            "count": 1
+          }
+        ],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "employment": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          "financial": {
+            "n": 4,
+            "accuracy": 0.75
+          },
+          "general_provisions": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "representations_and_warranties": {
+            "n": 8,
+            "accuracy": 0.625
+          },
+          "risk_allocation": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "term_and_termination": {
+            "n": 3,
+            "accuracy": 1.0
+          }
+        },
+        "by_challenge_type": {
+          "confusable": {
+            "n": 10,
+            "accuracy": 0.6
+          },
+          "distractor_keywords": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "long_multi_topic": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "noisy_format": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "plain_english": {
+            "n": 8,
+            "accuracy": 1.0
+          },
+          "short": {
+            "n": 5,
+            "accuracy": 1.0
+          }
+        },
+        "accuracy_ci95": [
+          0.8,
+          0.975
+        ],
+        "mean_prompt_tokens": 303.9,
+        "seconds": 6.6
+      }
+    },
+    "base_knn_5shot": {
+      "test": {
+        "n": 180,
+        "accuracy": 0.9111,
+        "macro_f1": 0.906,
+        "weighted_f1": 0.9078,
+        "strict_accuracy": 0.9111,
+        "valid_rate": 0.9833,
+        "per_label": {
+          "Governing Law": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Specific Performance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Entire Agreement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Waivers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Successors & Binding Effect": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Severability": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Counterparts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Further Assurances": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Termination": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Indemnification": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 5
+          },
+          "Publicity": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Organization & Existence": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Authority": {
+            "precision": 0.6667,
+            "recall": 0.8,
+            "f1": 0.7273,
+            "support": 5
+          },
+          "Authorizations": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "Enforceability": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714,
+            "support": 5
+          },
+          "No Conflicts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Consents & Approvals": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 5
+          },
+          "Compliance with Laws": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Capitalization": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Taxes": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Withholding": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Benefits": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Non-Disparagement": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "Authorizations",
+            "pred": "Organization & Existence",
+            "count": 2
+          },
+          {
+            "gold": "Publicity",
+            "pred": "Non-Disparagement",
+            "count": 1
+          },
+          {
+            "gold": "Confidentiality",
+            "pred": "INVALID",
+            "count": 1
+          },
+          {
+            "gold": "Authorizations",
+            "pred": "Authority",
+            "count": 1
+          },
+          {
+            "gold": "Confidentiality",
+            "pred": "Indemnification",
+            "count": 1
+          },
+          {
+            "gold": "Enforceability",
+            "pred": "INVALID",
+            "count": 1
+          },
+          {
+            "gold": "Costs & Expenses",
+            "pred": "Further Assurances",
+            "count": 1
+          },
+          {
+            "gold": "Enforceability",
+            "pred": "Severability",
+            "count": 1
+          },
+          {
+            "gold": "Taxes",
+            "pred": "Withholding",
+            "count": 1
+          },
+          {
+            "gold": "Enforceability",
+            "pred": "Authority",
+            "count": 1
+          }
+        ],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 24,
+            "accuracy": 0.9583
+          },
+          "employment": {
+            "n": 18,
+            "accuracy": 1.0
+          },
+          "financial": {
+            "n": 17,
+            "accuracy": 0.8824
+          },
+          "general_provisions": {
+            "n": 43,
+            "accuracy": 0.9767
+          },
+          "representations_and_warranties": {
+            "n": 50,
+            "accuracy": 0.82
+          },
+          "risk_allocation": {
+            "n": 19,
+            "accuracy": 0.8421
+          },
+          "term_and_termination": {
+            "n": 9,
+            "accuracy": 1.0
+          }
+        },
+        "accuracy_ci95": [
+          0.8667,
+          0.95
+        ],
+        "mean_prompt_tokens": 958.6,
+        "seconds": 81.5
+      },
+      "challenge": {
+        "n": 40,
+        "accuracy": 0.975,
+        "macro_f1": 0.8167,
+        "weighted_f1": 0.9667,
+        "strict_accuracy": 0.975,
+        "valid_rate": 1.0,
+        "per_label": {
+          "Governing Law": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Entire Agreement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Successors & Binding Effect": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Severability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Counterparts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Further Assurances": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Termination": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Indemnification": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Authority": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 1
+          },
+          "Authorizations": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Enforceability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "No Conflicts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Consents & Approvals": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Taxes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Withholding": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Benefits": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Non-Disparagement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "Authorizations",
+            "pred": "Authority",
+            "count": 1
+          }
+        ],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "employment": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          "financial": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          "general_provisions": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "representations_and_warranties": {
+            "n": 8,
+            "accuracy": 0.875
+          },
+          "risk_allocation": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "term_and_termination": {
+            "n": 3,
+            "accuracy": 1.0
+          }
+        },
+        "by_challenge_type": {
+          "confusable": {
+            "n": 10,
+            "accuracy": 0.9
+          },
+          "distractor_keywords": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "long_multi_topic": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "noisy_format": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "plain_english": {
+            "n": 8,
+            "accuracy": 1.0
+          },
+          "short": {
+            "n": 5,
+            "accuracy": 1.0
+          }
+        },
+        "accuracy_ci95": [
+          0.925,
+          1.0
+        ],
+        "mean_prompt_tokens": 819.4,
+        "seconds": 16.7
+      }
+    },
+    "finetuned": {
+      "test": {
+        "n": 180,
+        "accuracy": 0.9056,
+        "macro_f1": 0.9036,
+        "weighted_f1": 0.9046,
+        "strict_accuracy": 0.9056,
+        "valid_rate": 0.9889,
+        "per_label": {
+          "Governing Law": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Specific Performance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Entire Agreement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Waivers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "support": 5
+          },
+          "Successors & Binding Effect": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Severability": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 5
+          },
+          "Counterparts": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Further Assurances": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Termination": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Indemnification": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 5
+          },
+          "Publicity": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Organization & Existence": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Authority": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333,
+            "support": 5
+          },
+          "Authorizations": {
+            "precision": 0.4444,
+            "recall": 1.0,
+            "f1": 0.6154,
+            "support": 4
+          },
+          "Enforceability": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "support": 5
+          },
+          "No Conflicts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Consents & Approvals": {
+            "precision": 0.7143,
+            "recall": 1.0,
+            "f1": 0.8333,
+            "support": 5
+          },
+          "Compliance with Laws": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Capitalization": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Taxes": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 4
+          },
+          "Withholding": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 4
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "support": 4
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Benefits": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "Non-Disparagement": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          }
+        },
+        "top_confusions": [
+          {
+            "gold": "Authority",
+            "pred": "Authorizations",
+            "count": 4
+          },
+          {
+            "gold": "Amendments",
+            "pred": "Consents & Approvals",
+            "count": 2
+          },
+          {
+            "gold": "Taxes",
+            "pred": "Withholding",
+            "count": 2
+          },
+          {
+            "gold": "Publicity",
+            "pred": "Non-Disparagement",
+            "count": 1
+          },
+          {
+            "gold": "Confidentiality",
+            "pred": "INVALID",
+            "count": 1
+          },
+          {
+            "gold": "Confidentiality",
+            "pred": "Successors & Binding Effect",
+            "count": 1
+          },
+          {
+            "gold": "Successors & Binding Effect",
+            "pred": "Counterparts",
+            "count": 1
+          },
+          {
+            "gold": "Costs & Expenses",
+            "pred": "Further Assurances",
+            "count": 1
+          },
+          {
+            "gold": "Enforceability",
+            "pred": "Severability",
+            "count": 1
+          },
+          {
+            "gold": "Enforceability",
+            "pred": "Authorizations",
+            "count": 1
+          }
+        ],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 24,
+            "accuracy": 0.9583
+          },
+          "employment": {
+            "n": 18,
+            "accuracy": 1.0
+          },
+          "financial": {
+            "n": 17,
+            "accuracy": 0.8235
+          },
+          "general_provisions": {
+            "n": 43,
+            "accuracy": 0.907
+          },
+          "representations_and_warranties": {
+            "n": 50,
+            "accuracy": 0.88
+          },
+          "risk_allocation": {
+            "n": 19,
+            "accuracy": 0.8421
+          },
+          "term_and_termination": {
+            "n": 9,
+            "accuracy": 1.0
+          }
+        },
+        "accuracy_ci95": [
+          0.8611,
+          0.95
+        ],
+        "mean_prompt_tokens": 358.6,
+        "seconds": 32.7
+      },
+      "challenge": {
+        "n": 40,
+        "accuracy": 1.0,
+        "macro_f1": 0.85,
+        "weighted_f1": 1.0,
+        "strict_accuracy": 1.0,
+        "valid_rate": 1.0,
+        "per_label": {
+          "Governing Law": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Jurisdiction & Venue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Waiver of Jury Trial": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Arbitration": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Entire Agreement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Amendments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Assignments": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Successors & Binding Effect": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Notices": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Severability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Counterparts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "Headings": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Further Assurances": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Survival": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2
+          },
+          "Termination": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Indemnification": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Confidentiality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Insurance": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Authority": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Authorizations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Enforceability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "No Conflicts": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Consents & Approvals": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Financial Statements": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Solvency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Brokers": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Use of Proceeds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Taxes": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Withholding": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Costs & Expenses": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Base Salary": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Benefits": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Vacations": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Non-Disparagement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "top_confusions": [],
+        "by_family": {
+          "dispute_resolution": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "employment": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          "financial": {
+            "n": 4,
+            "accuracy": 1.0
+          },
+          "general_provisions": {
+            "n": 13,
+            "accuracy": 1.0
+          },
+          "representations_and_warranties": {
+            "n": 8,
+            "accuracy": 1.0
+          },
+          "risk_allocation": {
+            "n": 3,
+            "accuracy": 1.0
+          },
+          "term_and_termination": {
+            "n": 3,
+            "accuracy": 1.0
+          }
+        },
+        "by_challenge_type": {
+          "confusable": {
+            "n": 10,
+            "accuracy": 1.0
+          },
+          "distractor_keywords": {
+            "n": 7,
+            "accuracy": 1.0
+          },
+          "long_multi_topic": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "noisy_format": {
+            "n": 5,
+            "accuracy": 1.0
+          },
+          "plain_english": {
+            "n": 8,
+            "accuracy": 1.0
+          },
+          "short": {
+            "n": 5,
+            "accuracy": 1.0
+          }
+        },
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_prompt_tokens": 303.9,
+        "seconds": 6.2
+      }
+    }
+  },
+  "system_specs": {
+    "base_zero_shot": {
+      "name": "base_zero_shot",
+      "adapter": null,
+      "served_model": "ledgar-base",
+      "prompt": "zero_shot",
+      "k": 5,
+      "adapter_path": null
+    },
+    "base_knn_5shot": {
+      "name": "base_knn_5shot",
+      "adapter": null,
+      "served_model": "ledgar-base",
+      "prompt": "knn_few_shot",
+      "k": 5,
+      "adapter_path": null
+    },
+    "finetuned": {
+      "name": "finetuned",
+      "adapter": "best",
+      "served_model": "ledgar-clause",
+      "prompt": "zero_shot",
+      "k": 5,
+      "adapter_path": "outputs/runs/r8-lr2e-4-ep1/adapter"
+    }
+  },
+  "datasets": {
+    "test": {
+      "path": "data/processed/test.jsonl",
+      "n": 180,
+      "sha256": "3fd652f1b86c115db633fef67c78ad456fc46862830a2281d91874183de77b4e"
+    },
+    "challenge": {
+      "path": "data/benchmark/challenge.jsonl",
+      "n": 40,
+      "sha256": "4d52611df362edbec7c6b768c2ba4246c5670b0eee3070a2d77addb3fb267608"
+    }
+  },
+  "comparisons": {
+    "base_zero_shot__vs__finetuned": {
+      "test": {
+        "n": 180,
+        "accuracy_a": 0.7778,
+        "accuracy_b": 0.9056,
+        "both_correct": 136,
+        "b_fixed_a": 27,
+        "b_broke_a": 4,
+        "both_wrong": 13,
+        "mcnemar_p": 3.4e-05,
+        "accuracy_diff": {
+          "diff": 0.1278,
+          "ci_low": 0.0722,
+          "ci_high": 0.1833
+        }
+      },
+      "challenge": {
+        "n": 40,
+        "accuracy_a": 0.9,
+        "accuracy_b": 1.0,
+        "both_correct": 36,
+        "b_fixed_a": 4,
+        "b_broke_a": 0,
+        "both_wrong": 0,
+        "mcnemar_p": 0.125,
+        "accuracy_diff": {
+          "diff": 0.1,
+          "ci_low": 0.025,
+          "ci_high": 0.2
+        }
+      }
+    },
+    "base_knn_5shot__vs__finetuned": {
+      "test": {
+        "n": 180,
+        "accuracy_a": 0.9111,
+        "accuracy_b": 0.9056,
+        "both_correct": 157,
+        "b_fixed_a": 6,
+        "b_broke_a": 7,
+        "both_wrong": 10,
+        "mcnemar_p": 1.0,
+        "accuracy_diff": {
+          "diff": -0.0056,
+          "ci_low": -0.0444,
+          "ci_high": 0.0333
+        }
+      },
+      "challenge": {
+        "n": 40,
+        "accuracy_a": 0.975,
+        "accuracy_b": 1.0,
+        "both_correct": 39,
+        "b_fixed_a": 1,
+        "b_broke_a": 0,
+        "both_wrong": 0,
+        "mcnemar_p": 1.0,
+        "accuracy_diff": {
+          "diff": 0.025,
+          "ci_low": 0.0,
+          "ci_high": 0.075
+        }
+      }
+    }
+  }
+}

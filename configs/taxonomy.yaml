@@ -1,0 +1,200 @@
+# The task's label space: 40 contract-clause categories.
+#
+# Why these 40? A first version used 23 coarse categories (Governing Law, Notices,
+# Severability, ...). The *base* model already scored 88.7% on those zero-shot: they are
+# common knowledge, so there was little for fine-tuning to add. Fine-tuning earns its
+# keep when the labels encode conventions a general model cannot know. Here that means
+# the representations & warranties of credit and M&A agreements (Authority vs
+# Authorizations vs Enforceability vs No Conflicts, usually written in one breath by
+# the drafter) and the employment-agreement clauses. Easy boilerplate categories stay
+# in the mix so the per-family breakdown shows where the adapter helps and where it
+# does not need to.
+#
+# Each category is built from one or more LEDGAR source labels. LEDGAR's labels come
+# from the section headings drafters wrote, so the same idea sometimes appears under
+# several headings; we merge only true synonyms (e.g. "Indemnifications" + "Indemnity").
+# Source labels that were noisy on inspection are left out entirely:
+#   - "Jurisdictions": many examples are governing-law clauses, not forum clauses
+#   - "Integration": mixes "entire agreement" clauses with securities-law offering integration
+#   - "Modifications": mixes amendment clauses with no-waiver / cumulative-remedy clauses
+#   - "Litigations": mixes no-litigation reps, notice covenants and cost allocation
+#   - "Representations", "Warranties", "General", "Miscellaneous", "Terms": catch-alls
+#
+# The classifier prompt lists category *names* only (the usual zero-shot setup for
+# LEDGAR); `definition` is used by the LLM judge and by the documentation.
+# `family` drives the per-family breakdown in the evaluation report.
+
+categories:
+  # ---------------------------------------------------------------- dispute resolution
+  - name: Governing Law
+    family: dispute_resolution
+    definition: which jurisdiction's law governs the agreement
+    sources: [Governing Laws]
+  - name: Jurisdiction & Venue
+    family: dispute_resolution
+    definition: which courts hear disputes; submission to jurisdiction, venue or forum
+    sources: [Submission To Jurisdiction, Consent To Jurisdiction, Venues]
+  - name: Waiver of Jury Trial
+    family: dispute_resolution
+    definition: the parties give up the right to a jury trial
+    sources: [Waiver Of Jury Trials]
+  - name: Arbitration
+    family: dispute_resolution
+    definition: disputes are resolved by arbitration instead of the courts
+    sources: [Arbitration]
+  - name: Specific Performance
+    family: dispute_resolution
+    definition: injunctions or specific performance as a remedy for breach
+    sources: [Specific Performance]
+
+  # ---------------------------------------------------------------- general provisions
+  - name: Entire Agreement
+    family: general_provisions
+    definition: the contract supersedes all prior agreements and understandings
+    sources: [Entire Agreements]
+  - name: Amendments
+    family: general_provisions
+    definition: how the agreement may be amended, or text that amends another agreement
+    sources: [Amendments]
+  - name: Waivers
+    family: general_provisions
+    definition: failure or delay to enforce is not a waiver; how waivers are given; waivers of rights or defenses
+    sources: [Waivers, No Waivers]
+  - name: Assignments
+    family: general_provisions
+    definition: whether and how rights or obligations may be assigned or transferred
+    sources: [Assignments]
+  - name: Successors & Binding Effect
+    family: general_provisions
+    definition: the agreement binds and benefits the parties' successors and permitted assigns
+    sources: [Successors, Binding Effects]
+  - name: Notices
+    family: general_provisions
+    definition: how and where formal notices must be delivered
+    sources: [Notices]
+  - name: Severability
+    family: general_provisions
+    definition: an invalid provision does not affect the rest of the agreement
+    sources: [Severability]
+  - name: Counterparts
+    family: general_provisions
+    definition: the agreement may be signed in counterparts or delivered electronically
+    sources: [Counterparts]
+  - name: Headings
+    family: general_provisions
+    definition: section headings are for convenience and do not affect interpretation
+    sources: [Headings]
+  - name: Further Assurances
+    family: general_provisions
+    definition: parties will sign further documents and take further actions as needed
+    sources: [Further Assurances]
+
+  # ---------------------------------------------------------------- term and termination
+  - name: Survival
+    family: term_and_termination
+    definition: which provisions or obligations survive termination, expiry or closing
+    sources: [Survival]
+  - name: Termination
+    family: term_and_termination
+    definition: when and how the agreement or an obligation ends
+    sources: [Terminations]
+
+  # ---------------------------------------------------------------- risk allocation
+  - name: Indemnification
+    family: risk_allocation
+    definition: one party compensates or holds the other harmless for losses
+    sources: [Indemnifications, Indemnity]
+  - name: Confidentiality
+    family: risk_allocation
+    definition: protection and non-disclosure of confidential information
+    sources: [Confidentiality]
+  - name: Publicity
+    family: risk_allocation
+    definition: press releases and public announcements about the deal
+    sources: [Publicity]
+  - name: Insurance
+    family: risk_allocation
+    definition: insurance coverage that must be obtained or maintained
+    sources: [Insurances]
+
+  # ---------------------------------------------------------------- representations & warranties
+  - name: Organization & Existence
+    family: representations_and_warranties
+    definition: a party is duly organized, validly existing and in good standing
+    sources: [Organizations, Existence]
+  - name: Authority
+    family: representations_and_warranties
+    definition: a party has the power and authority to enter into and perform the agreement
+    sources: [Authority]
+  - name: Authorizations
+    family: representations_and_warranties
+    definition: the agreement has been duly authorized by all necessary corporate or other action
+    sources: [Authorizations]
+  - name: Enforceability
+    family: representations_and_warranties
+    definition: the agreement is a legal, valid and binding obligation enforceable in accordance with its terms
+    sources: [Enforceability]
+  - name: No Conflicts
+    family: representations_and_warranties
+    definition: signing and performing the agreement does not violate charter documents, laws or other contracts
+    sources: [No Conflicts]
+  - name: Consents & Approvals
+    family: representations_and_warranties
+    definition: required governmental or third-party consents, approvals and filings
+    sources: [Consents, Approvals]
+  - name: Compliance with Laws
+    family: representations_and_warranties
+    definition: compliance with laws, regulations, permits and orders
+    sources: [Compliance With Laws]
+  - name: Financial Statements
+    family: representations_and_warranties
+    definition: financial statements are accurate and prepared in accordance with GAAP
+    sources: [Financial Statements]
+  - name: Solvency
+    family: representations_and_warranties
+    definition: a party is, and after the transaction will remain, solvent
+    sources: [Solvency]
+  - name: Capitalization
+    family: representations_and_warranties
+    definition: authorized and outstanding shares or equity interests; the capital structure
+    sources: [Capitalization]
+  - name: Brokers
+    family: representations_and_warranties
+    definition: no broker, finder or investment banker is owed a fee
+    sources: [Brokers]
+
+  # ---------------------------------------------------------------- financial
+  - name: Use of Proceeds
+    family: financial
+    definition: how loan or securities-offering proceeds may be used
+    sources: [Use Of Proceeds]
+  - name: Taxes
+    family: financial
+    definition: tax returns, payments, liabilities and how taxes are allocated
+    sources: [Taxes]
+  - name: Withholding
+    family: financial
+    definition: taxes withheld or deducted from payments
+    sources: [Tax Withholdings, Withholdings]
+  - name: Costs & Expenses
+    family: financial
+    definition: who pays fees, costs and expenses, including attorneys' fees
+    sources: [Expenses, Costs]
+
+  # ---------------------------------------------------------------- employment
+  - name: Base Salary
+    family: employment
+    definition: the employee's base salary and how it is paid or adjusted
+    sources: [Base Salary]
+  - name: Benefits
+    family: employment
+    definition: employee benefit plans, perquisites and fringe benefits
+    sources: [Benefits]
+  - name: Vacations
+    family: employment
+    definition: paid vacation and time off
+    sources: [Vacations]
+  - name: Non-Disparagement
+    family: employment
+    definition: a party may not make disparaging statements about the other
+    sources: [Non-Disparagement]

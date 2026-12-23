@@ -1,0 +1,347 @@
+{
+  "created_at": "2026-11-09T18:43:12Z",
+  "source": "LEDGAR (LexGLUE, coastalcph/lex_glue, CC BY 4.0)",
+  "config": {
+    "taxonomy_path": "configs\\taxonomy.yaml",
+    "raw_dir": "data\\raw",
+    "out_dir": "data\\processed",
+    "parquet_urls": {
+      "train": "https://huggingface.co/api/datasets/coastalcph/lex_glue/parquet/ledgar/train/0.parquet",
+      "validation": "https://huggingface.co/api/datasets/coastalcph/lex_glue/parquet/ledgar/validation/0.parquet",
+      "test": "https://huggingface.co/api/datasets/coastalcph/lex_glue/parquet/ledgar/test/0.parquet"
+    },
+    "source_splits": [
+      "train"
+    ],
+    "examples_per_label": 45,
+    "candidate_pool_per_label": 600,
+    "min_words": 15,
+    "max_words": 200,
+    "dedupe_threshold": 0.85,
+    "split_ratios": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "seed": 42
+  },
+  "funnel": {
+    "raw_rows": 60000,
+    "in_taxonomy": 39575,
+    "after_length_filter": 33767,
+    "exact_dupes_with_conflicting_labels": 2,
+    "after_exact_dedupe": 32932,
+    "sampled_after_within_label_dedupe": 1800,
+    "removed_in_final_dedupe_pass": 3,
+    "final": 1797
+  },
+  "files": {
+    "train": {
+      "path": "data/processed/train.jsonl",
+      "rows": 1437,
+      "sha256": "c04dcb6ac1f206522eb2d1a9c7f7a4e44e5e3fc37862bf09e9c72f06f645658f"
+    },
+    "val": {
+      "path": "data/processed/val.jsonl",
+      "rows": 180,
+      "sha256": "4e248f53ea35d09748e0cf668c540b7510b7c8619ab3a784514509542b34043c"
+    },
+    "test": {
+      "path": "data/processed/test.jsonl",
+      "rows": 180,
+      "sha256": "3fd652f1b86c115db633fef67c78ad456fc46862830a2281d91874183de77b4e"
+    }
+  },
+  "n_labels": 40,
+  "per_label": {
+    "Governing Law": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Jurisdiction & Venue": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Waiver of Jury Trial": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Arbitration": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Specific Performance": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Entire Agreement": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Amendments": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Waivers": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Assignments": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Successors & Binding Effect": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Notices": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Severability": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Counterparts": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Headings": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Further Assurances": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Survival": {
+      "train": 34,
+      "val": 4,
+      "test": 5
+    },
+    "Termination": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Indemnification": {
+      "train": 35,
+      "val": 4,
+      "test": 5
+    },
+    "Confidentiality": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Publicity": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Insurance": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Organization & Existence": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Authority": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Authorizations": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Enforceability": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "No Conflicts": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Consents & Approvals": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Compliance with Laws": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Financial Statements": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Solvency": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Capitalization": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Brokers": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Use of Proceeds": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Taxes": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Withholding": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Costs & Expenses": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Base Salary": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Benefits": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    },
+    "Vacations": {
+      "train": 36,
+      "val": 4,
+      "test": 5
+    },
+    "Non-Disparagement": {
+      "train": 36,
+      "val": 5,
+      "test": 4
+    }
+  },
+  "per_family": {
+    "financial": 180,
+    "representations_and_warranties": 495,
+    "risk_allocation": 179,
+    "dispute_resolution": 225,
+    "term_and_termination": 88,
+    "general_provisions": 450,
+    "employment": 180
+  },
+  "source_labels": {
+    "Expenses": 38,
+    "No Conflicts": 45,
+    "Publicity": 45,
+    "Withholdings": 28,
+    "Arbitration": 45,
+    "Survival": 43,
+    "Specific Performance": 45,
+    "Capitalization": 45,
+    "Notices": 45,
+    "Insurances": 45,
+    "Authority": 45,
+    "Use Of Proceeds": 45,
+    "Assignments": 45,
+    "Compliance With Laws": 45,
+    "Taxes": 45,
+    "Costs": 7,
+    "Enforceability": 45,
+    "Entire Agreements": 45,
+    "Benefits": 45,
+    "Terminations": 45,
+    "Governing Laws": 45,
+    "Waiver Of Jury Trials": 45,
+    "Further Assurances": 45,
+    "Amendments": 45,
+    "Indemnifications": 35,
+    "Binding Effects": 38,
+    "Severability": 45,
+    "Submission To Jurisdiction": 10,
+    "Venues": 17,
+    "Consents": 34,
+    "Base Salary": 45,
+    "Existence": 18,
+    "Solvency": 45,
+    "Confidentiality": 45,
+    "Counterparts": 45,
+    "Approvals": 11,
+    "Non-Disparagement": 45,
+    "Headings": 45,
+    "Organizations": 27,
+    "Authorizations": 45,
+    "Financial Statements": 45,
+    "Waivers": 29,
+    "Consent To Jurisdiction": 18,
+    "Vacations": 45,
+    "Tax Withholdings": 17,
+    "Successors": 7,
+    "No Waivers": 16,
+    "Brokers": 45,
+    "Indemnity": 9
+  },
+  "words": {
+    "mean": 86.9,
+    "median": 79.0,
+    "p95": 181.0,
+    "max": 200
+  },
+  "leakage": {
+    "val_vs_train": {
+      "max": 0.842,
+      "p99": 0.8322,
+      "mean": 0.3329,
+      "n_at_or_above_threshold": 0,
+      "threshold": 0.85
+    },
+    "test_vs_train": {
+      "max": 0.8378,
+      "p99": 0.8034,
+      "mean": 0.3399,
+      "n_at_or_above_threshold": 0,
+      "threshold": 0.85
+    },
+    "test_vs_val": {
+      "max": 0.739,
+      "p99": 0.6786,
+      "mean": 0.2167,
+      "n_at_or_above_threshold": 0,
+      "threshold": 0.85
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "run_name": "r8-lr2e-4-ep1",
+  "adapter_dir": "outputs/runs/r8-lr2e-4-ep1/adapter",
+  "selection_metric": "val_accuracy",
+  "value": 0.9278,
+  "tie_breaker": "eval_loss",
+  "selected_at": "2026-11-09T21:53:00Z",
+  "candidates": 6,
+  "reason": "highest val_accuracy on the validation split among 6 sweep runs (ties broken by lower eval_loss); the test split was not used"
+}

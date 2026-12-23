@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-11-09T22:14:13Z",
+  "judge_model": "gemma4:26b",
+  "system_a": "base_zero_shot",
+  "system_b": "finetuned",
+  "calibration": {
+    "judge_model": "gemma4:26b",
+    "n_pairs": 20,
+    "n_parsed": 20,
+    "agreement_with_gold": 1.0,
+    "mean_score_gold": 4.8,
+    "mean_score_wrong": 1.25,
+    "judge_best_category_accuracy": 0.95,
+    "prefers_position_1": 0.65,
+    "mean_latency_s": 4.21,
+    "trustworthy": true
+  },
+  "datasets": {
+    "test": {
+      "n_examples": 180,
+      "n_identical_answers": 140,
+      "n_judged": 40,
+      "n_errors": 0,
+      "base_zero_shot_wins": 5,
+      "finetuned_wins": 33,
+      "ties": 2,
+      "finetuned_win_rate": 0.825,
+      "mean_score_base_zero_shot": 2.45,
+      "mean_score_finetuned": 4.225,
+      "judge_agrees_with_exact_match": 0.9355,
+      "n_decisive_pairs": 31,
+      "judge_label_matches_gold": 0.825,
+      "prefers_position_1": 0.45
+    },
+    "challenge": {
+      "n_examples": 40,
+      "n_identical_answers": 36,
+      "n_judged": 4,
+      "n_errors": 0,
+      "base_zero_shot_wins": 0,
+      "finetuned_wins": 4,
+      "ties": 0,
+      "finetuned_win_rate": 1.0,
+      "mean_score_base_zero_shot": 2.75,
+      "mean_score_finetuned": 5.0,
+      "judge_agrees_with_exact_match": 1.0,
+      "n_decisive_pairs": 4,
+      "judge_label_matches_gold": 1.0,
+      "prefers_position_1": 0.5
+    }
+  }
+}

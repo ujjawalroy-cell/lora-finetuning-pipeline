@@ -1,0 +1,165 @@
+{
+  "test": {
+    "n": 180,
+    "accuracy_a": 0.9111,
+    "accuracy_b": 0.9056,
+    "both_correct": 157,
+    "b_fixed_a": 6,
+    "b_broke_a": 7,
+    "both_wrong": 10,
+    "mcnemar_p": 1.0,
+    "accuracy_diff": {
+      "diff": -0.0056,
+      "ci_low": -0.0444,
+      "ci_high": 0.0333
+    },
+    "helped": [
+      {
+        "id": "ledgar-train-28201",
+        "gold": "Authorizations",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "The execution and delivery of this Agreement by Borrower and the performance of the transactions contemplated by this Agreement have been duly authorized by Borrower by all necessary action on the part of Borrower. Borrower has delivered to Lender, in form and substance satisfactory to Lender, resolutions or unanimous written consent of the board of directors or members, as applicable, of Borrower"
+      },
+      {
+        "id": "ledgar-train-40198",
+        "gold": "Enforceability",
+        "a_pred": "INVALID",
+        "b_pred": "Enforceability",
+        "a_raw": "Admissions",
+        "b_raw": "Enforceability",
+        "text": "Actavis admits, solely with respect to the Actavis ANDA, the Actavis Product and the Pending Litigation, that the Litigated Patents, and all the claims contained therein, are valid and enforceable."
+      },
+      {
+        "id": "ledgar-train-32503",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "The Company has all requisite corporate power and, except for the filing of the Certificate of Designation with the Secretary of State of the State of Delaware, has taken all requisite action on the part of the Company, its officers, directors and stockholders necessary for (a) the authorization, execution and delivery of the Related Agreements, (b) the authorization of the performance of all obli"
+      },
+      {
+        "id": "ledgar-train-37178",
+        "gold": "Authorizations",
+        "a_pred": "Organization & Existence",
+        "b_pred": "Authorizations",
+        "a_raw": "Organization & Existence",
+        "b_raw": "Authorizations",
+        "text": "All limited partnership action on the part of such TCV Holder necessary for the authorization, execution, delivery and performance by such TCV Holder of this Agreement, and the consummation of the transactions contemplated hereby, has been taken. This Agreement has been duly and validly executed by such TCV Holder, and, upon delivery hereof by such TCV Holder, will constitute a valid and binding o"
+      },
+      {
+        "id": "ledgar-train-4895",
+        "gold": "Consents & Approvals",
+        "a_pred": "Compliance with Laws",
+        "b_pred": "Consents & Approvals",
+        "a_raw": "Compliance with Laws",
+        "b_raw": "Consents & Approvals",
+        "text": "No approval, consent, exemption, authorization, or other action by, or notice to, or filing with, any Governmental Authority or any other Person (each, a \" Consent \"), is necessary or required in connection with the issuance and sale of the Purchased Shares by the Company, the execution, delivery and performance of this Agreement and the other Transaction Documents by the Company and the consummat"
+      },
+      {
+        "id": "ledgar-train-52811",
+        "gold": "Authorizations",
+        "a_pred": "Consents & Approvals",
+        "b_pred": "Authorizations",
+        "a_raw": "Consents & Approvals",
+        "b_raw": "Authorizations",
+        "text": "The authorization for the issuance of the securities comprising the Units and the use of the Memorandum and all corporate proceedings and other legal matters incident thereto and to this Agreement shall be reasonably satisfactory in all respects to counsel to the Placement Agent."
+      }
+    ],
+    "hurt": [
+      {
+        "id": "ledgar-train-53356",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "The SOJA Shareholder has the right, power, authority and capacity to execute and deliver this Agreement to which such SOJA Shareholder is party, to consummate the transactions contemplated by this Agreement, and to perform such SOJA Shareholder's obligations under this Agreement. This Agreement has been duly and validly authorized and approved, executed and delivered by the SOJA Shareholder. Assum"
+      },
+      {
+        "id": "ledgar-train-2367",
+        "gold": "Amendments",
+        "a_pred": "Amendments",
+        "b_pred": "Consents & Approvals",
+        "a_raw": "Amendments",
+        "b_raw": "Consents & Approvals",
+        "text": "No amendment or waiver of any provision of this Agreement or any other Loan Document, and no consent to any departure by Borrower therefrom shall be effective unless in writing signed by Lender and Borrower, and each such waiver or consent shall be effective only in the specific instance and for the specific purpose for which given."
+      },
+      {
+        "id": "ledgar-train-28527",
+        "gold": "Successors & Binding Effect",
+        "a_pred": "Successors & Binding Effect",
+        "b_pred": "Counterparts",
+        "a_raw": "Successors & Binding Effect",
+        "b_raw": "Counterparts",
+        "text": "This Agreement shall become effective when it shall have been executed by the Borrower and the Administrative Agent and when the Administrative Agent shall have received counterparts hereof which, when taken together, bear the signatures of each of the other parties hereto. Upon the satisfaction of the conditions precedent set forth in Section 4.02, this Agreement shall become effective, binding u"
+      },
+      {
+        "id": "ledgar-train-54592",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "(a) Each of the Lender Parties hereby irrevocably appoints JPMCB to act on its behalf as the Administrative Agent hereunder and under the other Loan Documents and authorizes the Administrative Agent to take such actions on its behalf and to exercise such powers as are delegated to the Administrative Agent by the terms hereof or thereof, together with such actions and powers as are reasonably incid"
+      },
+      {
+        "id": "ledgar-train-3602",
+        "gold": "Taxes",
+        "a_pred": "Taxes",
+        "b_pred": "Withholding",
+        "a_raw": "Taxes",
+        "b_raw": "Withholding",
+        "text": "The consideration and payment set forth in Section 4.03 shall be paid without deduction of any taxes levied against such consideration and payment imposed by any applicable tax authority; provided, however, that each Party is responsible for its own income taxes, corporate taxes and applicable franchise taxes. The Parties further acknowledge and agree that no withholding tax obligation should appl"
+      },
+      {
+        "id": "ledgar-train-7252",
+        "gold": "Authority",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "Each of the Lenders and the Issuing Banks hereby irrevocably appoints the Administrative Agent as its agent and authorizes the Administrative Agent to take such actions on its behalf, including execution of the other Financing Documents, and to exercise such powers as are delegated to the Administrative Agent by the terms of the Financing Documents, together with such actions and powers as are rea"
+      },
+      {
+        "id": "ledgar-train-45881",
+        "gold": "Amendments",
+        "a_pred": "Amendments",
+        "b_pred": "Consents & Approvals",
+        "a_raw": "Amendments",
+        "b_raw": "Consents & Approvals",
+        "text": "No amendment to or waiver of any provision of this Security Agreement, nor consent to any departure by any Grantor from its obligations under this Security Agreement, shall in any event be effective unless the same shall be in writing and signed by the Administrative Agent (on behalf of the Lenders or the Majority Lenders, as the case may be, pursuant to Section 9.3 of the Credit Agreement) and su"
+      }
+    ]
+  },
+  "challenge": {
+    "n": 40,
+    "accuracy_a": 0.975,
+    "accuracy_b": 1.0,
+    "both_correct": 39,
+    "b_fixed_a": 1,
+    "b_broke_a": 0,
+    "both_wrong": 0,
+    "mcnemar_p": 1.0,
+    "accuracy_diff": {
+      "diff": 0.025,
+      "ci_low": 0.0,
+      "ci_high": 0.075
+    },
+    "helped": [
+      {
+        "id": "challenge-10",
+        "gold": "Authorizations",
+        "a_pred": "Authority",
+        "b_pred": "Authorizations",
+        "a_raw": "Authority",
+        "b_raw": "Authorizations",
+        "text": "The execution, delivery and performance by the Company of this Agreement have been duly authorized by all necessary corporate action on the part of the Company, including the approval of its Board of Directors, and no other corporate proceedings are necessary."
+      }
+    ],
+    "hurt": []
+  }
+}

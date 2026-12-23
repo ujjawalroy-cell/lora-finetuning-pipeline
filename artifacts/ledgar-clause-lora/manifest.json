@@ -1,0 +1,36 @@
+{
+  "name": "ledgar-clause",
+  "exported_at": "2026-11-09T21:57:04Z",
+  "source_run": "outputs/runs/r8-lr2e-4-ep1",
+  "base_model_hf": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "ollama_base": "llama3.1:8b",
+  "lora": {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "v_proj",
+      "q_proj"
+    ],
+    "bias": "none"
+  },
+  "files": [
+    {
+      "path": "adapter/adapter_config.json",
+      "bytes": 1166,
+      "sha256": "9b3c43bbeeba1fc8d5cdb6542c5e493544a006179f047ca256b3b34473188e0d"
+    },
+    {
+      "path": "adapter/adapter_model.safetensors",
+      "bytes": 13648432,
+      "sha256": "2d09efb777bdb17b5c60fb583b7a555b38b42a1cf9dcdbaf461350f26ae9c242"
+    }
+  ],
+  "adapter_size_mb": 13.02,
+  "run_metrics": {
+    "val_accuracy": 0.9278,
+    "val_macro_f1": 0.9202,
+    "eval_loss": 0.10137,
+    "best_step": 90
+  }
+}

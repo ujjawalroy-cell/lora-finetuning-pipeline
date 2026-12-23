@@ -1,0 +1,29 @@
+# Phase 2 - hyperparameter sweep.  Run:  lora-pipeline sweep --config configs/sweep.yaml
+#
+# One factor at a time around the baseline (r=16, alpha=2r, lr=2e-4, q/v projections):
+#   rank           8 / 16 / 32        (1 epoch each)
+#   learning rate  1e-4 / 2e-4 / 5e-4 (1 epoch each)
+#   epochs         1 / 3 / 5          (early stopping can end the longer runs sooner)
+# The rank and learning-rate runs use 1 epoch as a cheap proxy: on this GPU an epoch of
+# 1,437 examples takes ~20 minutes, so a full grid (27 runs x 3 epochs) would take a day.
+# Finished runs are skipped when you rerun the command, so the sweep can be resumed.
+base_config: configs/train/base.yaml
+selection_metric: val_accuracy     # generation-based accuracy on the validation split
+tie_breaker: eval_loss
+results_dir: reports/sweep
+
+runs:
+  - name: r16-lr2e-4-ep1           # baseline at 1 epoch
+    overrides: {training.num_train_epochs: 1}
+  - name: r8-lr2e-4-ep1
+    overrides: {lora.r: 8, lora.alpha: 16, training.num_train_epochs: 1}
+  - name: r32-lr2e-4-ep1
+    overrides: {lora.r: 32, lora.alpha: 64, training.num_train_epochs: 1}
+  - name: r16-lr1e-4-ep1
+    overrides: {training.learning_rate: 1.0e-4, training.num_train_epochs: 1}
+  - name: r16-lr5e-4-ep1
+    overrides: {training.learning_rate: 5.0e-4, training.num_train_epochs: 1}
+  - name: r16-lr2e-4-ep3           # the baseline config, trained for 3 epochs
+    overrides: {training.num_train_epochs: 3}
+  - name: r16-lr2e-4-ep5
+    overrides: {training.num_train_epochs: 5}

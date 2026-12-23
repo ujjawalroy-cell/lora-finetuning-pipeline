@@ -1,0 +1,164 @@
+{
+  "created_at": "2026-11-09T22:16:59Z",
+  "backend_url": "http://localhost:8001/v1",
+  "p95_slo_s": 10.0,
+  "requests_per_level": 12,
+  "results": [
+    {
+      "model": "ledgar-base",
+      "workload": "classify",
+      "levels": [
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 0.622,
+          "p95_s": 0.747,
+          "p99_s": 0.764,
+          "mean_s": 0.619,
+          "requests_per_s": 1.614,
+          "output_tokens_per_s": 7.1,
+          "per_request_tokens_per_s_p50": 7.048,
+          "mean_completion_tokens": 4.4,
+          "wall_s": 7.44,
+          "model": "ledgar-base",
+          "workload": "classify",
+          "concurrency": 1
+        },
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 2.379,
+          "p95_s": 2.523,
+          "p99_s": 2.535,
+          "mean_s": 2.12,
+          "requests_per_s": 1.634,
+          "output_tokens_per_s": 7.2,
+          "per_request_tokens_per_s_p50": 1.873,
+          "mean_completion_tokens": 4.4,
+          "wall_s": 7.34,
+          "model": "ledgar-base",
+          "workload": "classify",
+          "concurrency": 4
+        }
+      ],
+      "max_concurrency_within_slo": 4
+    },
+    {
+      "model": "ledgar-base",
+      "workload": "generate",
+      "levels": [
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 13.133,
+          "p95_s": 20.332,
+          "p99_s": 22.895,
+          "mean_s": 14.394,
+          "requests_per_s": 0.069,
+          "output_tokens_per_s": 8.8,
+          "per_request_tokens_per_s_p50": 8.836,
+          "mean_completion_tokens": 127.3,
+          "wall_s": 172.73,
+          "model": "ledgar-base",
+          "workload": "generate",
+          "concurrency": 1
+        },
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 53.341,
+          "p95_s": 62.559,
+          "p99_s": 62.655,
+          "mean_s": 50.429,
+          "requests_per_s": 0.07,
+          "output_tokens_per_s": 8.9,
+          "per_request_tokens_per_s_p50": 2.252,
+          "mean_completion_tokens": 127.3,
+          "wall_s": 172.07,
+          "model": "ledgar-base",
+          "workload": "generate",
+          "concurrency": 4
+        }
+      ],
+      "max_concurrency_within_slo": null
+    },
+    {
+      "model": "ledgar-clause",
+      "workload": "classify",
+      "levels": [
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 0.695,
+          "p95_s": 0.915,
+          "p99_s": 0.968,
+          "mean_s": 0.702,
+          "requests_per_s": 1.424,
+          "output_tokens_per_s": 5.8,
+          "per_request_tokens_per_s_p50": 5.759,
+          "mean_completion_tokens": 4.1,
+          "wall_s": 8.43,
+          "model": "ledgar-clause",
+          "workload": "classify",
+          "concurrency": 1
+        },
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 2.705,
+          "p95_s": 2.933,
+          "p99_s": 2.937,
+          "mean_s": 2.439,
+          "requests_per_s": 1.401,
+          "output_tokens_per_s": 5.7,
+          "per_request_tokens_per_s_p50": 1.429,
+          "mean_completion_tokens": 4.1,
+          "wall_s": 8.56,
+          "model": "ledgar-clause",
+          "workload": "classify",
+          "concurrency": 4
+        }
+      ],
+      "max_concurrency_within_slo": 4
+    },
+    {
+      "model": "ledgar-clause",
+      "workload": "generate",
+      "levels": [
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 15.455,
+          "p95_s": 24.81,
+          "p99_s": 26.452,
+          "mean_s": 16.752,
+          "requests_per_s": 0.06,
+          "output_tokens_per_s": 7.6,
+          "per_request_tokens_per_s_p50": 7.099,
+          "mean_completion_tokens": 127.2,
+          "wall_s": 201.03,
+          "model": "ledgar-clause",
+          "workload": "generate",
+          "concurrency": 1
+        },
+        {
+          "n": 12,
+          "errors": 0,
+          "p50_s": 42.519,
+          "p95_s": 62.336,
+          "p99_s": 69.577,
+          "mean_s": 43.97,
+          "requests_per_s": 0.084,
+          "output_tokens_per_s": 10.6,
+          "per_request_tokens_per_s_p50": 2.717,
+          "mean_completion_tokens": 127.2,
+          "wall_s": 143.49,
+          "model": "ledgar-clause",
+          "workload": "generate",
+          "concurrency": 4
+        }
+      ],
+      "max_concurrency_within_slo": null
+    }
+  ]
+}

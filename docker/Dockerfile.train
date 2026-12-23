@@ -1,0 +1,24 @@
+# Reproducible training / evaluation environment for a Linux host with an NVIDIA GPU.
+# The base image pins the same PyTorch + CUDA build used for the reported runs.
+#   docker build -f docker/Dockerfile.train -t lora-pipeline-train .
+#   docker run --gpus all -v "$PWD:/workspace" lora-pipeline-train sweep --config configs/sweep.yaml
+FROM pytorch/pytorch:2.11.0-cuda12.8-cudnn9-runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/workspace/.cache/huggingface \
+    MLFLOW_DISABLE_AGENT_HINT=1
+
+WORKDIR /workspace
+COPY pyproject.toml README.md requirements-lock.txt ./
+COPY lora_pipeline ./lora_pipeline
+# torch comes from the base image. The lock file is used as a *constraints* file: it
+# pins every other package to the version behind the reported results, while
+# platform-specific entries the Linux image does not need are ignored.
+RUN pip install -c requirements-lock.txt -e ".[train,eval]"
+
+COPY configs ./configs
+COPY data/benchmark ./data/benchmark
+ENTRYPOINT ["lora-pipeline"]
+CMD ["--help"]

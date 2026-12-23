@@ -1,0 +1,95 @@
+# Serving stack (base + adapter server, then the A/B API):
+#   docker compose up -d hf-serve ab-server         then open http://localhost:8000
+#
+# Profiles (opt-in services):
+#   docker compose --profile tracking up -d mlflow     MLflow UI on :5000 over ./mlruns
+#   docker compose --profile judge up -d ollama        Ollama for the LLM judge
+#   docker compose --profile vllm up -d vllm           vLLM multi-LoRA server on :8001 (Linux + NVIDIA)
+#   docker compose --profile train run --rm trainer sweep --config configs/sweep.yaml
+#
+# GPU services need the NVIDIA Container Toolkit (Linux) or Docker Desktop with the
+# WSL 2 backend (Windows).
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  # The fine-tuned model server: one 4-bit base, adapter on/off per request (OpenAI API).
+  # Needs `outputs/best_run.json` + the adapter (or edit configs/deploy.yaml -> hf_serve.adapter).
+  hf-serve:
+    build: {context: ., dockerfile: docker/Dockerfile.train}
+    <<: *gpu
+    ports: ["8001:8001"]
+    volumes:
+      - .:/workspace
+    command: ["hf-serve", "--host", "0.0.0.0", "--port", "8001"]
+
+  ab-server:
+    build: {context: ., dockerfile: docker/Dockerfile.serve}
+    depends_on: [hf-serve]
+    ports: ["8000:8000"]
+    environment:
+      AB_BACKEND_URL: http://hf-serve:8001/v1   # or http://vllm:8001/v1 with the vllm profile
+      AB_BASE_MODEL: ledgar-base
+      AB_FINETUNED_MODEL: ledgar-clause
+    volumes:
+      - ./reports:/app/reports:ro
+
+  # Ollama hosts the LLM judge (gemma4:26b). It no longer accepts LoRA adapters
+  # (`ADAPTER` in a Modelfile), so it does not serve the fine-tuned model here.
+  ollama:
+    image: ollama/ollama:0.40.15
+    profiles: [judge]
+    <<: *gpu
+    ports: ["11434:11434"]
+    volumes:
+      - ollama:/root/.ollama
+
+  mlflow:
+    image: python:3.12-slim
+    profiles: [tracking]
+    ports: ["5000:5000"]
+    volumes:
+      - ./mlruns:/mlruns
+    command: >
+      sh -c "pip install --quiet mlflow==3.18.0 &&
+             mlflow ui --host 0.0.0.0 --port 5000
+             --backend-store-uri sqlite:////mlruns/mlflow.db --default-artifact-root /mlruns/artifacts"
+
+  # vLLM: one copy of the base model, adapters attached per request by name. The base
+  # is the same 4-bit checkpoint used for training, loaded with bitsandbytes.
+  vllm:
+    image: vllm/vllm-openai:v0.33.0
+    profiles: [vllm]
+    <<: *gpu
+    ports: ["8001:8001"]
+    ipc: host
+    volumes:
+      - ./artifacts/ledgar-clause-lora/adapter:/adapters/ledgar-clause:ro
+      - hf-cache:/root/.cache/huggingface
+    command: >
+      --model unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+      --quantization bitsandbytes
+      --served-model-name ledgar-base
+      --enable-lora --max-lora-rank 32 --max-loras 4
+      --lora-modules ledgar-clause=/adapters/ledgar-clause
+      --max-model-len 4096 --gpu-memory-utilization 0.85
+      --port 8001
+
+  trainer:
+    build: {context: ., dockerfile: docker/Dockerfile.train}
+    profiles: [train]
+    <<: *gpu
+    ipc: host
+    volumes:
+      - .:/workspace
+
+volumes:
+  ollama:
+  hf-cache:

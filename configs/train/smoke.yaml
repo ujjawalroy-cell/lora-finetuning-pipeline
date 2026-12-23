@@ -1,0 +1,27 @@
+# A 10-step run on 64 examples: checks the whole training path in ~2 minutes.
+# Run:  lora-pipeline train --config configs/train/smoke.yaml
+run_name: smoke
+seed: 42
+output_root: outputs/smoke
+model:
+  base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+lora:
+  r: 8
+  alpha: 16
+  target_modules: [q_proj, v_proj]
+training:
+  max_steps: 10
+  learning_rate: 2.0e-4
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 1
+  eval_steps: 5
+  save_steps: 5
+  logging_steps: 1
+  max_train_samples: 64
+  max_eval_samples: 32
+tracking:
+  backend: mlflow
+  experiment: smoke-tests
+post_train_eval:
+  enabled: true
+  max_samples: 32

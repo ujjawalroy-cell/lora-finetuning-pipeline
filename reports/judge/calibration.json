@@ -1,0 +1,12 @@
+{
+  "judge_model": "gemma4:26b",
+  "n_pairs": 20,
+  "n_parsed": 20,
+  "agreement_with_gold": 1.0,
+  "mean_score_gold": 4.8,
+  "mean_score_wrong": 1.25,
+  "judge_best_category_accuracy": 0.95,
+  "prefers_position_1": 0.65,
+  "mean_latency_s": 4.21,
+  "trustworthy": true
+}
